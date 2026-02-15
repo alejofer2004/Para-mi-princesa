@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Mi Princesa 💙</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family: 'Segoe UI', cursive;
+    background: linear-gradient(135deg, #89CFF0, #FFB6C1);
+    text-align:center;
+    overflow:hidden;
+}
+
+/* Animaciones */
+@keyframes flotar {
+    0%{ transform: translateY(0px); }
+    50%{ transform: translateY(-10px); }
+    100%{ transform: translateY(0px); }
+}
+
+@keyframes aparecer {
+    from {opacity:0; transform:scale(0.7);}
+    to {opacity:1; transform:scale(1);}
+}
+
+@keyframes caer{
+    to{ transform: translateY(100vh); }
+}
+
+/* Corazones */
+.corazon{
+    position:absolute;
+    top:-10px;
+    font-size:20px;
+    animation: caer linear infinite;
+}
+
+.contenedor{
+    padding:25px;
+    position:relative;
+    z-index:2;
+}
+
+h1{
+    color:white;
+    font-size:1.8em;
+    text-shadow:2px 2px 8px #00000050;
+    animation: flotar 3s infinite;
+}
+
+.mensaje{
+    font-size:1.1em;
+    color:white;
+    margin:20px;
+    text-shadow:1px 1px 6px #00000060;
+}
+
+img{
+    width:150px;
+    margin:10px;
+    border-radius:20px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    animation: flotar 4s infinite;
+}
+
+/* Botón */
+button{
+    padding:15px 20px;
+    font-size:1em;
+    border:none;
+    border-radius:25px;
+    background:white;
+    color:#ff1493;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+button:active{
+    transform:scale(0.95);
+}
+
+/* Sorpresa */
+.sorpresa{
+    display:none;
+    font-size:1.3em;
+    color:white;
+    margin-top:20px;
+    animation: aparecer 1s forwards;
+}
+
+.firma{
+    margin-top:30px;
+    font-size:1em;
+    color:white;
+    font-style:italic;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<h1>💖 Feliz Día de San Valentín mi princesa hermosa 💖</h1>
+
+<p class="mensaje">
+Aunque la distancia hoy nos separe físicamente,  
+quiero que sepas que nada va a permitir que lo nuestro se acabe.  
+Nuestro amor es más fuerte que los kilómetros,  
+más fuerte que el tiempo y más fuerte que cualquier obstáculo.  
+Siempre voy a elegirte a ti 💙
+</p>
+
+<img src="https://i.imgur.com/9Y3R1yH.png">
+<img src="https://i.imgur.com/O7bKJ4C.png">
+
+<br><br>
+
+<button onclick="activarMagia()">Haz clic aquí mi amor 💌</button>
+
+<div id="mensajeSorpresa" class="sorpresa">
+💞 Te espero con ansias mi vida 💞
+</div>
+
+<div class="firma">
+Con amor,<br>
+<strong>Alejandro, tu niño precioso 💙</strong>
+</div>
+
+</div>
+
+<!-- Música -->
+<audio id="musica" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function activarMagia(){
+    document.getElementById("mensajeSorpresa").style.display="block";
+    document.getElementById("musica").play();
+}
+
+/* Corazones */
+function crearCorazon(){
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random() * 100 + "vw";
+    corazon.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(corazon);
+
+    setTimeout(() => {
+        corazon.remove();
+    }, 5000);
+}
+
+setInterval(crearCorazon, 300);
+
+</script>
+
+</body>
+</html>
